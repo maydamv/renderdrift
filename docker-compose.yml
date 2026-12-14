@@ -1,0 +1,111 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-3050}:3050"
+    environment:
+      # The container always listens on 3050; PORT only changes the host port above.
+      PORT: 3050
+      HOST: ${HOST:-0.0.0.0}
+      DATABASE_URL: postgres://${POSTGRES_USER:-visual_regression}:${POSTGRES_PASSWORD:-visual_regression}@postgres:5432/${POSTGRES_DB:-visual_regression}
+      REDIS_URL: redis://redis:6379
+      REGRESSION_THRESHOLD_PCT: ${REGRESSION_THRESHOLD_PCT:-0.01}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3050}
+      BASELINE_DIR: /app/baselines
+      # Auth — seeded once on first boot, then reconciled (email/name) every boot.
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin1234*}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_NAME: ${ADMIN_NAME:-Admin}
+      # Notifications (leave empty for no-op)
+      NOTIFIER: ${NOTIFIER:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:-}
+      SLACK_CHANNEL_ID: ${SLACK_CHANNEL_ID:-}
+      # Webhook
+      DOKPLOY_WEBHOOK_SECRET: ${DOKPLOY_WEBHOOK_SECRET:-}
+      # Auth
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      WEBHOOK_TRIGGERS_RUN: ${WEBHOOK_TRIGGERS_RUN:-true}
+      # Linear
+      LINEAR_API_KEY: ${LINEAR_API_KEY:-}
+      LINEAR_DEFAULT_TEAM: ${LINEAR_DEFAULT_TEAM:-}
+      LINEAR_DEFAULT_LABELS: ${LINEAR_DEFAULT_LABELS:-visual-regression,bug}
+      LINEAR_DEFAULT_ASSIGNEE: ${LINEAR_DEFAULT_ASSIGNEE:-}
+    volumes:
+      - app-data:/app/baselines
+      - app-output:/app/output
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3050/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["./node_modules/.bin/tsx", "src/worker.ts"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-visual_regression}:${POSTGRES_PASSWORD:-visual_regression}@postgres:5432/${POSTGRES_DB:-visual_regression}
+      REDIS_URL: redis://redis:6379
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      MAX_PAGES: ${MAX_PAGES:-0}
+      REGRESSION_THRESHOLD_PCT: ${REGRESSION_THRESHOLD_PCT:-0.01}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3050}
+      BASELINE_DIR: /app/baselines
+      CRON_QUICK: ${CRON_QUICK:-off}
+      CRON_FULL: ${CRON_FULL:-off}
+      NOTIFIER: ${NOTIFIER:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:-}
+      SLACK_CHANNEL_ID: ${SLACK_CHANNEL_ID:-}
+    volumes:
+      - app-data:/app/baselines
+      - app-output:/app/output
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-visual_regression}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-visual_regression}
+      POSTGRES_DB: ${POSTGRES_DB:-visual_regression}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-visual_regression}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pg-data:
+  redis-data:
+  app-data:
+  app-output:

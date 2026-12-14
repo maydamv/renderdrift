@@ -1,0 +1,173 @@
+/* Fernwood demo site — a fictional product used to exercise Renderdrift.
+   Release v2 overrides live at the bottom: each one is a "regression" the
+   visual QA run should catch. System fonts only, so captures are stable. */
+
+:root {
+  --fern: #1f6f5c;
+  --fern-dark: #17574a;
+  --fern-soft: #e6f2ee;
+  --sun: #f2a541;
+  --ink: #142320;
+  --muted: #5b6b67;
+  --line: #dfe7e4;
+  --bg: #fbfaf7;
+  --card: #ffffff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav */
+.nav { border-bottom: 1px solid var(--line); background: #fff; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+.logo-mark {
+  width: 30px; height: 30px; border-radius: 9px; background: var(--fern);
+  display: grid; place-items: center; color: #fff; font-size: 0.95rem;
+}
+.nav-links { display: flex; gap: 28px; font-size: 0.95rem; color: var(--muted); }
+.nav-links a.active { color: var(--ink); font-weight: 600; }
+.nav-cta { display: flex; gap: 12px; align-items: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; padding: 0 20px; border-radius: 10px;
+  font-weight: 600; font-size: 0.95rem; border: 1px solid transparent;
+}
+.btn-primary { background: var(--fern); color: #fff; }
+.btn-ghost { border-color: var(--line); background: #fff; }
+.btn-sm { height: 38px; padding: 0 16px; font-size: 0.9rem; }
+
+/* Hero */
+.hero { padding: 72px 0 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.eyebrow {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  background: var(--fern-soft); color: var(--fern-dark); font-size: 0.8rem; font-weight: 600;
+}
+.hero h1 { font-size: 3.1rem; line-height: 1.08; letter-spacing: -0.03em; margin: 18px 0 16px; }
+.hero h1 em { font-style: normal; color: var(--fern); }
+.hero p.lead { font-size: 1.12rem; color: var(--muted); margin: 0 0 28px; max-width: 30em; }
+.hero-actions { display: flex; gap: 12px; }
+.hero-note { margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+
+/* Product mock */
+.mock {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(20, 35, 32, 0.12); padding: 20px;
+}
+.mock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.mock-title { font-weight: 700; }
+.mock-pill { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: var(--fern-soft); color: var(--fern-dark); font-weight: 600; }
+.slot {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px;
+}
+.slot-time { font-weight: 700; font-size: 0.95rem; }
+.slot-name { font-weight: 600; font-size: 0.92rem; }
+.slot-sub { color: var(--muted); font-size: 0.8rem; }
+.slot-tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+.tag-ok { background: var(--fern-soft); color: var(--fern-dark); }
+.tag-wait { background: #fdf0dc; color: #a2620b; }
+.mock-bar { height: 8px; border-radius: 999px; background: var(--fern-soft); margin-top: 14px; overflow: hidden; }
+.mock-bar span { display: block; height: 100%; width: 72%; background: var(--fern); }
+
+/* Logos strip */
+.trust { padding: 8px 0 48px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.trust-row { display: flex; justify-content: center; gap: 48px; margin-top: 14px; font-weight: 700; color: #9aa8a4; font-size: 1.05rem; }
+
+/* Features */
+.section { padding: 56px 0; }
+.section h2 { font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 8px; text-align: center; }
+.section .sub { text-align: center; color: var(--muted); margin: 0 auto 40px; max-width: 34em; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.feature-icon {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--fern-soft); color: var(--fern);
+  display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 16px;
+}
+.feature h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.feature p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Quote */
+.quote { background: var(--fern); color: #fff; border-radius: 20px; padding: 44px; text-align: center; }
+.quote p { font-size: 1.35rem; margin: 0 0 16px; letter-spacing: -0.01em; }
+.quote span { opacity: 0.8; font-size: 0.9rem; }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; position: relative; }
+.plan.featured { border: 2px solid var(--fern); box-shadow: 0 18px 40px rgba(31, 111, 92, 0.14); }
+.plan-badge {
+  position: absolute; top: -13px; left: 28px; background: var(--sun); color: #3d2604;
+  font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+}
+.plan h3 { margin: 0 0 4px; }
+.plan .desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 18px; }
+.price { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; }
+.price small { font-size: 0.95rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.plan ul { list-style: none; padding: 0; margin: 18px 0 24px; }
+.plan li { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 0.93rem; }
+.plan li::before { content: '\2713'; color: var(--fern); font-weight: 700; margin-right: 10px; }
+.plan .btn { width: 100%; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.stat b { display: block; font-size: 2rem; letter-spacing: -0.02em; color: var(--fern); }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+.footer .wrap { display: flex; justify-content: space-between; }
+
+/* Content that differs between releases */
+.only-v2 { display: none; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero h1 { font-size: 2.4rem; }
+  .features, .plans { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .trust-row { gap: 24px; flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .hero { padding: 44px 0 36px; }
+  .hero h1 { font-size: 2rem; }
+  .hero-actions { flex-direction: column; }
+  .nav-cta .btn-ghost { display: none; }
+  .quote { padding: 28px; }
+  .footer .wrap { flex-direction: column; gap: 8px; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Release v2 — the regressions Renderdrift should flag.
+   ───────────────────────────────────────────────────────────── */
+[data-release="v2"] .only-v1 { display: none; }
+[data-release="v2"] .only-v2 { display: inline; }
+
+/* 1. A design-token refactor shifted the brand green on primary buttons. */
+[data-release="v2"] .btn-primary { background: #2b8a73; }
+
+/* 2. Someone tweaked nav spacing "just a bit". */
+[data-release="v2"] .nav-links { gap: 36px; }
+
+/* 3. An icon font failed to load for the second feature card. */
+[data-release="v2"] .feature:nth-child(2) .feature-icon { color: transparent; background: #f1f1f1; }
+
+/* 4. The "Most popular" badge drifted after a CSS reset update. */
+[data-release="v2"] .plan-badge { top: -6px; left: 40px; }
+
+/* 5. Hero headline letter-spacing changed, re-flowing the text. */
+[data-release="v2"] .hero h1 { letter-spacing: -0.01em; }

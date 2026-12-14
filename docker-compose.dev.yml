@@ -1,0 +1,12 @@
+# Development override for running the API/worker/UI on the host while
+# Postgres and Redis run in containers. Loaded explicitly by scripts/dev.sh
+# (not auto-loaded), so production `docker compose up` is unaffected.
+services:
+  postgres:
+    ports:
+      # Host port 5433: a native PostgreSQL service commonly owns 5432 on
+      # Windows dev machines and silently swallows loopback connections.
+      - "5433:5432"
+  redis:
+    ports:
+      - "6379:6379"
