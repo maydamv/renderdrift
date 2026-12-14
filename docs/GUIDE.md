@@ -299,7 +299,8 @@ Each project has its own webhook URL: `POST /webhooks/dokploy/<project-slug>`. A
 
 - **Full-run duration**: a full sitemap run is hours — tune via `RUNNER_CONCURRENCY` (default 4 parallel tabs) and `RUNNER_BATCH_SIZE` (default 25).
 - **One run per project at a time**: the active-run lock is per-project; different projects can run in parallel as long as `WORKER_CONCURRENCY` allows.
-- **API requires a session**: every `/api/*` route except `/api/auth/login` and `/api/auth/register` needs a `Bearer` session token from login. Deploy webhooks use `DOKPLOY_WEBHOOK_SECRET`. Screenshots under `/images/*` stay public because `<img>` tags can't send auth headers.
-- **No service token yet**: `API_TOKEN` (passed by `docker-compose.yml` and expected by `visual-qa-mcp`) is not read by the API, so machine clients currently need a session token from `POST /api/auth/login`.
+- **API requires a session**: every `/api/*` route except `/api/auth/login`, `/api/auth/register` and `/api/auth/logout` needs a `Bearer` session token from login. Deploy webhooks use `DOKPLOY_WEBHOOK_SECRET`. Screenshots under `/images/*` stay public because `<img>` tags can't send auth headers.
+- **No service tokens yet**: scripts and CI jobs log in with `POST /api/auth/login` and reuse the session token (valid for 30 days). The only static token is `METRICS_TOKEN`, and it works for `/metrics` only.
+- **No per-user data scoping**: every logged-in user sees and edits every project. Set `ALLOW_REGISTRATION=false` on instances with a public URL.
 - **Baselines on a single host**: PNGs live on the API/worker filesystem (Docker volumes). Loss of those volumes means baseline loss — back them up if you depend on them. Migrating to object storage is on the roadmap.
 - **No rollback**: this tool detects visual changes; it doesn't roll back deploys.
